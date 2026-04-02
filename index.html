@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система управління користувачами</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Система управління користувачами</h1>
+
+    <div class="block">
+        <h2>Діяти від імені</h2>
+        <select id="actorSelect" onchange="changeActor()"></select>
+        <p id="actorInfo"></p>
+    </div>
+
+    <div class="block">
+        <h2>Додати користувача</h2>
+        <input type="text" id="name" placeholder="Ім'я">
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Пароль">
+        <select id="role">
+            <option value="User">User</option>
+            <option value="Moderator">Moderator</option>
+            <option value="Admin">Admin</option>
+        </select>
+        <button onclick="addUser()">Додати</button>
+    </div>
+
+    <div class="block">
+        <h2>Перевірка пароля</h2>
+        <input type="number" id="checkId" placeholder="ID користувача">
+        <input type="password" id="checkPassword" placeholder="Пароль">
+        <button onclick="checkUserPassword()">Перевірити</button>
+    </div>
+
+    <div class="block">
+        <h2>Список користувачів</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ім'я</th>
+                <th>Email</th>
+                <th>Роль</th>
+                <th>Попередження</th>
+                <th>Мут</th>
+                <th>Дії</th>
+            </tr>
+            </thead>
+            <tbody id="usersTable"></tbody>
+        </table>
+    </div>
+
+    <div class="block">
+        <h2>Журнал подій</h2>
+        <div id="log"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
